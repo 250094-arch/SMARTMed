@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>+ SMART MED — Poliklinika</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="window-frame">
+        <div class="dashboard-card">
+            <!-- Yuqori panel -->
+            <header class="topbar">
+                <div class="brand">
+                    <span class="brand-icon">+</span>
+                    <span>SMART MED</span>
+                </div>
+
+                <nav class="nav-menu">
+                    <button class="nav-item active" data-filter="all">Bosh sahifa</button>
+                    <button class="nav-item" data-filter="services">Xizmatlar</button>
+                    <button class="nav-item" data-filter="doctors">Shifokorlar</button>
+                    <button class="nav-item" data-filter="appointments">Mening qabullarim</button>
+                </nav>
+
+                <div class="schedule-pill">
+                    <span>🕒</span>
+                    <span>Dush–Shanba 08:00–19:00</span>
+                </div>
+            </header>
+
+            <!-- Asosiy 2 ustunli bitta ekranli maydon -->
+            <main class="main-layout">
+                <!-- Chap ustun: 4 ta asosiy blok bitta ekranda -->
+                <div class="left-column">
+                    <!-- 1. Banner -->
+                    <section class="hero-box">
+                        <div class="hero-content">
+                            <span class="hero-tag">POLIKLINIKA • AMBULATOR QABUL</span>
+                            <h1>Sog'ligingiz — bizning ustuvor vazifamiz!</h1>
+                            <p>Malakali shifokorlar qabuli va onlayn navbat</p>
+                            <button type="button" class="btn-primary-teal" id="heroBookBtn">
+                                Qabulga yozilish →
+                            </button>
+                        </div>
+                        <div class="hero-photo">
+                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80" alt="Shifokor">
+                        </div>
+                    </section>
+
+                    <!-- 2. Tibbiy xizmatlar -->
+                    <section class="block-section" id="sec-services">
+                        <h2>Tibbiy xizmatlar</h2>
+                        <div class="services-row">
+                            <button type="button" class="service-pill" data-specialty="Terapevt">Terapiya</button>
+                            <button type="button" class="service-pill" data-specialty="Kardiolog">Kardiologiya</button>
+                            <button type="button" class="service-pill" data-specialty="Pediatr">Pediatriya</button>
+                            <button type="button" class="service-pill" data-specialty="Nevrolog">Nevrologiya</button>
+                        </div>
+                    </section>
+
+                    <!-- 3. Malakali shifokorlar -->
+                    <section class="block-section" id="sec-doctors">
+                        <h2>Malakali shifokorlar</h2>
+                        <div class="doctors-row" id="doctorsRow"></div>
+                    </section>
+
+                    <!-- 4. Mening qabullarim -->
+                    <section class="block-section" id="sec-appointments">
+                        <h2>Mening qabullarim</h2>
+                        <div class="appointments-row" id="appointmentsRow"></div>
+                    </section>
+                </div>
+
+                <!-- O'ng ustun: Qabulga yozilish formasi -->
+                <aside class="right-column">
+                    <div class="booking-box">
+                        <h2>Qabulga yozilish</h2>
+                        <form id="appointmentForm">
+                            <div class="field">
+                                <label for="patientName">Ism va familiya</label>
+                                <input type="text" id="patientName" placeholder="Ism va familiyangiz" required>
+                            </div>
+<div class="field">
+                                <label for="patientPhone">Telefon raqam</label>
+                                <input type="tel" id="patientPhone" placeholder="+998 90 123 45 67" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="doctorSelect">Shifokor</label>
+                                <select id="doctorSelect" required>
+                                    <option value="">Shifokorni tanlang</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="appointmentDate">Qabul sanasi</label>
+                                <input type="date" id="appointmentDate" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="appointmentTime">Qabul vaqti</label>
+                                <select id="appointmentTime" required>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:30">10:30</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="14:30">14:30</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="18:00">18:00</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-submit-blue">Qabulga yozilish</button>
+                        </form>
+                        <div id="statusMsg" class="status-msg"></div>
+                    </div>
+                </aside>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
